@@ -1,925 +1,438 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Happy Diwali - Inner Eye Consultancy</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600;800&display=swap"
+        rel="stylesheet">
+
     <style>
+        /* --- Base styles and background --- */
+        :root {
+            --gold: #ffd166;
+            --amber: #ffb703;
+            --magenta: #ff3d81;
+            --violet: #8b5cf6;
+            --teal: #14b8a6;
+            --bg: #060812;
+            --glass: rgba(255, 255, 255, .07);
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        /* Firecracker Intro Styles */
-        #firecracker-intro {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
+        html, body {
             height: 100%;
-            background: #000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            flex-direction: column;
-        }
-
-        .fuse {
-            width: 4px;
-            height: 100px;
-            background: linear-gradient(to bottom, #ff9900, #ff6600, #ff3300);
-            margin-bottom: 20px;
-            animation: burn 2s ease-in forwards;
-            box-shadow: 0 0 10px #ff6600;
-        }
-
-        .firecracker {
-            width: 40px;
-            height: 80px;
-            background: linear-gradient(45deg, #ff0000, #ff6600);
-            border-radius: 5px;
-            position: relative;
-            box-shadow: 0 0 20px #ff0000;
-        }
-
-        .explosion {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #ffff00, #ff6600, #ff0000);
-            opacity: 0;
-            animation: explode 0.8s ease-out forwards;
-        }
-
-        @keyframes burn {
-            0% { height: 100px; background: linear-gradient(to bottom, #ff9900, #ff6600, #ff3300); }
-            50% { height: 50px; background: linear-gradient(to bottom, #ff6600, #ff3300, #ff0000); }
-            100% { height: 0; background: #ff0000; opacity: 0; }
-        }
-
-        @keyframes explode {
-            0% { transform: scale(0); opacity: 1; }
-            50% { transform: scale(8); opacity: 0.8; }
-            100% { transform: scale(15); opacity: 0; }
-        }
-
-        /* Main Page Styles */
-        body {
-            background: linear-gradient(to bottom, #0c1a3a, #1a0b2e, #0c1a3a);
+            margin: 0;
+            background: radial-gradient(1200px 800px at 70% 20%, #0b132b 0%, #060812 55%, #03050a 100%);
             color: #fff;
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-            display: none; /* Hidden until firecracker finishes */
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            overflow: hidden;
+            font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
         }
 
-        /* Fireworks Sky Background */
-        .fireworks-sky {
+        canvas {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .sky-firework {
-            position: absolute;
-            border-radius: 50%;
-            opacity: 0;
-        }
-
-        .sky-firework.core {
-            animation: sky-explode 3s ease-out forwards;
-        }
-
-        .sky-firework.particle {
-            animation: sky-particle 3s ease-out forwards;
-        }
-
-        @keyframes sky-explode {
-            0% { transform: scale(0); opacity: 1; }
-            50% { transform: scale(1); opacity: 0.8; }
-            100% { transform: scale(1.5); opacity: 0; }
-        }
-
-        @keyframes sky-particle {
-            0% { transform: translate(0, 0) scale(0); opacity: 1; }
-            50% { transform: translate(var(--particle-tx), var(--particle-ty)) scale(1); opacity: 0.8; }
-            100% { transform: translate(var(--particle-tx), var(--particle-ty)) scale(0); opacity: 0; }
-        }
-
-        .container {
-            max-width: 1200px;
-            width: 95%;
-            margin: 0 auto;
-            padding: 15px;
-            text-align: center;
-            position: relative;
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 204, 0, 0.2);
-        }
-
-        .logo {
-            width: 80px;
-            height: auto;
-            margin: 5px auto;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
             display: block;
-            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+            z-index: 1;
+        }
+
+        /* --- Centerpiece and Card Styling --- */
+        .center {
+            position: fixed;
+            inset: 0;
+            display: grid; /* This ensures true vertical and horizontal centering */
+            place-items: center;
+            overflow-y: auto; /* Allows content to scroll on short screens */
+            padding: 1rem; /* Padding around the card on mobile */
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .9s ease, transform .9s ease;
+            z-index: 3;
+        }
+
+        .center.show {
+            opacity: 1;
+            transform: none;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 700px; /* Reduced max-width slightly */
+            backdrop-filter: blur(8px);
+            background: linear-gradient(180deg, var(--glass), transparent);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 24px;
+            padding: clamp(1.5rem, 4vw, 2.5rem);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .05);
+        }
+        
+        /* --- Content Styles (Made Responsive) --- */
+        .logo {
+            width: clamp(70px, 15vw, 100px); /* Adjusted size for mobile */
+            height: auto;
+            display: block;
+            margin: 0 auto 10px;
+            filter: drop-shadow(0 6px 22px rgba(255, 209, 102, .25));
+            border-radius: 5%;
         }
 
         .title {
-            font-size: 24px;
-            margin: 10px 0;
-            color: #ffcc00;
-            text-shadow: 0 0 10px rgba(255, 153, 51, 0.8);
-            letter-spacing: 1px;
-            line-height: 1.2;
-            text-align: center;
+            font-family: "Great Vibes", cursive;
+            /* FIX: Adjusted clamp() to scale down on mobile */
+            font-size: clamp(38px, 12vw, 80px); 
+            line-height: 1.1;
+            margin: .2rem 0;
+            background: conic-gradient(from 0deg, var(--gold), var(--amber), var(--magenta), var(--violet), var(--teal), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 4px 12px rgba(255, 209, 102, .35));
+            animation: hue 8s linear infinite;
+        }
+
+        @keyframes hue {
+            to {
+                filter: hue-rotate(360deg) drop-shadow(0 4px 12px rgba(255, 209, 102, .35))
+            }
         }
 
         .subtitle {
-            font-size: 18px;
-            color: #ff9933;
-            line-height: 1.3;
-            text-align: center;
-            margin-bottom: 5px;
+            font-weight: 300;
+            font-size: clamp(15px, 3vw, 22px);
+            letter-spacing: .2px;
+            margin: 0 0 1rem 0;
+            color: #e7e7e7;
+            opacity: .95;
         }
-
+        
         .greeting {
-            font-size: 14px;
-            margin: 15px 0;
-            line-height: 1.4;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 204, 0, 0.3);
-            width: 100%;
-            max-width: 500px;
-            text-align: center;
+            font-size: clamp(14px, 2.5vw, 16px);
+            margin: 1rem auto; /* Reduced vertical margin */
+            line-height: 1.6;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 600px;
         }
 
         .video-container {
             position: relative;
             width: 100%;
-            max-width: 350px;
-            margin: 15px auto;
-            border-radius: 10px;
+            max-width: 500px;
+            margin: 1.5rem auto; /* Reduced vertical margin */
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 0 15px rgba(255, 153, 51, 0.5);
-            border: 2px solid #ffcc00;
-            z-index: 5;
+            box-shadow: 0 0 20px rgba(255, 183, 3, 0.3);
+            border: 2px solid var(--amber);
         }
 
         .video-container iframe {
             width: 100%;
-            height: 200px;
+            height: auto;
+            aspect-ratio: 16 / 9;
             border: none;
-        }
-
-        .marigold-garland-top {
-            position: absolute;
-            top: 5px;
-            left: 0;
-            width: 100%;
-            height: 25px;
-            z-index: 4;
-            display: flex;
-            justify-content: center;
-            pointer-events: none;
-        }
-
-        .marigold-garland-video {
-            position: absolute;
-            width: calc(100% + 30px);
-            height: calc(100% + 30px);
-            top: -15px;
-            left: -15px;
-            z-index: 4;
-            pointer-events: none;
-        }
-
-        .marigold {
-            position: absolute;
-            font-size: 1rem;
-            animation: sway 4s infinite ease-in-out;
-        }
-
-        .marigold.orange {
-            color: #ff9900;
-            text-shadow: 0 0 5px #ff6600, 0 0 10px #ff3300;
-        }
-
-        .marigold.yellow {
-            color: #ffcc00;
-            text-shadow: 0 0 5px #ffaa00, 0 0 10px #ff8800;
-        }
-
-        .decorations {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .diya {
-            position: absolute;
-            font-size: 1.2rem;
-            color: #ff9933;
-            text-shadow: 0 0 10px #ff0000;
-            animation: flicker 3s infinite alternate;
-        }
-
-        .lantern {
-            position: absolute;
-            font-size: 1.5rem;
-            color: #ffcc00;
-            animation: swing 5s infinite ease-in-out;
-        }
-
-        .rangoli {
-            position: absolute;
-            font-size: 1.6rem;
-            color: #ff3366;
-            animation: rotate 20s infinite linear;
-        }
-
-        .firework {
-            position: absolute;
-            width: 3px;
-            height: 3px;
-            border-radius: 50%;
-            box-shadow: 0 0 6px 1px #fff;
-            animation: firework 3s infinite;
-        }
-
-        @keyframes flicker {
-            0%, 100% { opacity: 0.8; }
-            50% { opacity: 1; }
-        }
-
-        @keyframes swing {
-            0%, 100% { transform: rotate(-5deg); }
-            50% { transform: rotate(5deg); }
-        }
-
-        @keyframes rotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        @keyframes firework {
-            0% { transform: translate(0, 0); opacity: 1; }
-            100% { transform: translate(var(--tx), var(--ty)); opacity: 0; }
-        }
-
-        @keyframes sway {
-            0%, 100% { transform: translateY(0) rotate(-2deg); }
-            50% { transform: translateY(-2px) rotate(2deg); }
+            display: block;
         }
 
         .footer {
-            margin-top: 15px;
-            padding: 12px;
-            background: rgba(0, 0, 0, 0.3);
-            border-top: 1px solid rgba(255, 204, 0, 0.3);
-            width: 100%;
-            max-width: 500px;
-            text-align: center;
+            margin-top: 1.5rem; /* Reduced vertical margin */
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
-
+        
         .company-name {
-            font-size: 1.1rem;
-            color: #ffcc00;
+            font-size: clamp(16px, 3vw, 18px);
+            font-weight: 600;
+            color: var(--gold);
             margin-bottom: 5px;
         }
 
         .wishes {
-            font-size: 0.9rem;
-            color: #ff9933;
+            font-size: clamp(13px, 2.5vw, 15px);
+            color: #ddd;
+            font-weight: 300;
         }
 
-        /* Small Mobile Devices */
-        @media (max-width: 360px) {
-            .container {
-                padding: 10px;
-                width: 98%;
-            }
-            
-            .logo {
-                width: 70px;
-                margin: 5px auto;
-            }
-            
-            .title {
-                font-size: 22px;
-                margin: 8px 0;
-            }
-            
-            .subtitle {
-                font-size: 16px;
-            }
-            
-            .greeting {
-                font-size: 13px;
-                margin: 12px 0;
-                padding: 10px;
-                line-height: 1.3;
-            }
-            
-            .video-container {
-                max-width: 300px;
-                margin: 12px auto;
-            }
-            
-            .video-container iframe {
-                height: 170px;
-            }
-            
-            .marigold {
-                font-size: 0.9rem;
-            }
-            
-            .marigold-garland-top {
-                height: 20px;
-                top: 3px;
-            }
-            
-            .diya {
-                font-size: 1rem;
-            }
-            
-            .lantern {
-                font-size: 1.3rem;
-            }
-            
-            .rangoli {
-                font-size: 1.4rem;
-            }
-            
-            .footer {
-                margin-top: 12px;
-                padding: 10px;
-            }
-            
-            .company-name {
-                font-size: 1rem;
-            }
-            
-            .wishes {
-                font-size: 0.8rem;
-            }
+        /* --- Floating Diyas --- */
+        .diyas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
         }
 
-        /* Tablet Styles */
-        @media (min-width: 768px) {
-            .container {
-                padding: 25px;
-                width: 90%;
-            }
-            
-            .logo {
-                width: 100px;
-                margin: 10px auto;
-            }
-            
-            .title {
-                font-size: 32px;
-                margin: 15px 0;
-            }
-            
-            .subtitle {
-                font-size: 24px;
-            }
-            
-            .greeting {
-                font-size: 16px;
-                margin: 20px 0;
-                padding: 15px;
-                max-width: 600px;
-            }
-            
-            .video-container {
-                max-width: 450px;
-                margin: 20px auto;
-            }
-            
-            .video-container iframe {
-                height: 250px;
-            }
-            
-            .marigold-garland-top {
-                height: 35px;
-                top: 10px;
-            }
-            
-            .marigold-garland-video {
-                width: calc(100% + 40px);
-                height: calc(100% + 40px);
-                top: -20px;
-                left: -20px;
-            }
-            
-            .marigold {
-                font-size: 1.4rem;
-            }
-            
-            .diya {
-                font-size: 1.6rem;
-            }
-            
-            .lantern {
-                font-size: 2rem;
-            }
-            
-            .rangoli {
-                font-size: 2.2rem;
-            }
-            
-            .footer {
-                margin-top: 20px;
-                padding: 15px;
-                max-width: 600px;
-            }
-            
-            .company-name {
-                font-size: 1.4rem;
-            }
-            
-            .wishes {
-                font-size: 1rem;
-            }
+        .diya {
+            position: absolute;
+            bottom: -20px;
+            width: clamp(28px, 4vw, 44px);
+            height: auto;
+            animation: floatY linear infinite, sway ease-in-out infinite;
+            opacity: .75;
+            filter: drop-shadow(0 0 10px rgba(255, 200, 120, .4));
+        }
+        .diya:nth-child(1) { left: 5%; animation-duration: 18s, 6s; animation-delay: 0s, 0s }
+        .diya:nth-child(2) { left: 20%; animation-duration: 22s, 5.4s; animation-delay: 3s, 1s }
+        .diya:nth-child(3) { left: 38%; animation-duration: 19s, 6.6s; animation-delay: 1s, .3s }
+        .diya:nth-child(4) { left: 62%; animation-duration: 21s, 5.2s; animation-delay: 4s, .6s }
+        .diya:nth-child(5) { left: 80%; animation-duration: 24s, 6.2s; animation-delay: 2s, .9s }
+
+        @keyframes floatY { to { transform: translateY(-110vh) } }
+        @keyframes sway { 0%, 100% { transform: translateX(0) } 50% { transform: translateX(8px) } }
+
+        /* --- Controls --- */
+        .controls {
+            position: fixed;
+            right: 12px;
+            bottom: 12px;
+            display: flex;
+            gap: 8px;
+            z-index: 4;
         }
 
-        /* Desktop Styles */
-        @media (min-width: 1024px) {
-            .container {
-                padding: 30px;
-            }
-            
-            .logo {
-                width: 120px;
-            }
-            
-            .title {
-                font-size: 36px;
-            }
-            
-            .subtitle {
-                font-size: 26px;
-            }
-            
-            .greeting {
-                font-size: 18px;
-                max-width: 700px;
-            }
-            
-            .video-container {
-                max-width: 500px;
-            }
-            
-            .video-container iframe {
-                height: 280px;
-            }
-            
-            .marigold-garland-top {
-                height: 40px;
-                top: 15px;
-            }
-            
-            .marigold-garland-video {
-                width: calc(100% + 50px);
-                height: calc(100% + 50px);
-                top: -25px;
-                left: -25px;
-            }
-            
-            .marigold {
-                font-size: 1.6rem;
-            }
-            
-            .diya {
-                font-size: 1.8rem;
-            }
-            
-            .lantern {
-                font-size: 2.3rem;
-            }
-            
-            .rangoli {
-                font-size: 2.5rem;
-            }
-            
-            .footer {
-                max-width: 700px;
-            }
-            
-            .company-name {
-                font-size: 1.6rem;
-            }
-            
-            .wishes {
-                font-size: 1.1rem;
-            }
+        .btn {
+            font-family: "Poppins", system-ui;
+            font-size: 13px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .06);
+            color: #fff;
+            cursor: pointer;
+            transition: .2s;
+            backdrop-filter: blur(6px);
         }
 
-        /* Large Desktop */
-        @media (min-width: 1440px) {
-            .title {
-                font-size: 42px;
-            }
-            
-            .subtitle {
-                font-size: 28px;
-            }
-            
-            .greeting {
-                font-size: 20px;
-                max-width: 800px;
-            }
-            
-            .video-container {
-                max-width: 550px;
-            }
-            
-            .video-container iframe {
-                height: 320px;
-            }
+        .btn:hover { background: rgba(255, 255, 255, .12) }
+
+        .badge {
+            padding: .2rem .5rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .12);
+            font-size: .8rem;
+            margin-left: .4rem;
         }
     </style>
 </head>
+
 <body>
-    <!-- Firecracker Intro -->
-    <div id="firecracker-intro">
-        <div class="fuse"></div>
-        <div class="firecracker">
-            <div class="explosion"></div>
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+
+    <div class="center" id="center" role="banner" aria-label="Diwali greeting">
+        <div class="card">
+            
+            <img src="data:image/jpeg;base64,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" alt="Inner Eye Consultancy Logo" class="logo">
+            
+            <h2 class="subtitle">Wishes you a very</h2>
+            
+            <h1 class="title">Happy Diwali!</h1>
+            
+            <div class="greeting">
+                May the divine light of Diwali spread into your life, bringing peace, prosperity, happiness, and good health.
+                From all of us at Inner Eye Consultancy Services, we wish you and your family a very Happy Diwali!
+            </div>
+        
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/ze92qRaAvEo?autoplay=1&mute=0&loop=1&playlist=ze92qRaAvEo"
+                        title="Diwali Celebration"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                </iframe>
+            </div>
+            
+            <div class="footer">
+                <div class="company-name">Inner Eye Consultancy Services</div>
+                <div class="wishes">Wishing you a bright and prosperous Diwali!</div>
+            </div>
+
         </div>
     </div>
 
-    <!-- Fireworks Sky Background -->
-    <div class="fireworks-sky" id="fireworksSky"></div>
+    <div class="diyas" aria-hidden="true">
+        <svg class="diya" viewBox="0 0 64 64"><path d="M8 40c8 12 40 12 48 0-3 14-17 20-24 20S11 54 8 40z" fill="#7a3e16" /><path d="M32 18c-6 6-6 14 0 14s6-8 0-14z" fill="#ff8c3a" /><circle cx="32" cy="36" r="12" fill="#d77b2a" /><circle cx="32" cy="36" r="7" fill="#ffcf6a" /></svg>
+        <svg class="diya" viewBox="0 0 64 64"><path d="M8 40c8 12 40 12 48 0-3 14-17 20-24 20S11 54 8 40z" fill="#7a3e16" /><path d="M32 18c-6 6-6 14 0 14s6-8 0-14z" fill="#ff8c3a" /><circle cx="32" cy="36" r="12" fill="#d77b2a" /><circle cx="32" cy="36" r="7" fill="#ffcf6a" /></svg>
+        <svg class="diya" viewBox="0 0 64 64"><path d="M8 40c8 12 40 12 48 0-3 14-17 20-24 20S11 54 8 40z" fill="#7a3e16" /><path d="M32 18c-6 6-6 14 0 14s6-8 0-14z" fill="#ff8c3a" /><circle cx="32" cy="36" r="12" fill="#d77b2a" /><circle cx="32" cy="36" r="7" fill="#ffcf6a" /></svg>
+        <svg class="diya" viewBox="0 0 64 64"><path d="M8 40c8 12 40 12 48 0-3 14-17 20-24 20S11 54 8 40z" fill="#7a3e16" /><path d="M32 18c-6 6-6 14 0 14s6-8 0-14z" fill="#ff8c3a" /><circle cx="32" cy="36" r="12" fill="#d77b2a" /><circle cx="32" cy="36" r="7" fill="#ffcf6a" /></svg>
+        <svg class="diya" viewBox="0 0 64 64"><path d="M8 40c8 12 40 12 48 0-3 14-17 20-24 20S11 54 8 40z" fill="#7a3e16" /><path d="M32 18c-6 6-6 14 0 14s6-8 0-14z" fill="#ff8c3a" /><circle cx="32" cy="36" r="12" fill="#d77b2a" /><circle cx="32" cy="36" r="7" fill="#ffcf6a" /></svg>
+    </div>
 
-    <!-- Main Page Content -->
-    <div class="decorations" id="decorations"></div>
-    
-    <!-- Marigold Garland at Top of Page -->
-    <div class="marigold-garland-top" id="marigoldGarlandTop"></div>
-    
-    <div class="container">
-        <img src="data:image/jpeg;base64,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" alt="Inner Eye Consultancy" class="logo">
-    
-        <h2 class="subtitle">Wishes you a very</h2>
-        
-        <h1 class="title">Happy Diwali!</h1>
-        
-        <div class="greeting">
-            May the divine light of Diwali spread into your life, bringing peace, prosperity, happiness, and good health. 
-            From all of us at Inner Eye Consultancy Services, we wish you and your family a very Happy Diwali!
-        </div>
-    
-        
-        <div class="video-container">
-            <!-- Marigold Garland Around Video -->
-            <div class="marigold-garland-video" id="marigoldGarlandVideo"></div>
-            
-            <iframe src="https://www.youtube.com/embed/ze92qRaAvEo?autoplay=1&mute=0&loop=1&playlist=ze92qRaAvEo"
-                    title="Diwali Celebration" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-            </iframe>
-        </div>
-        
-        <div class="footer">
-            <div class="company-name">Inner Eye Consultancy Services</div>
-            <div class="wishes">Wishing you a bright and prosperous Diwali!</div>
-        </div>
+    <div class="controls" aria-label="Controls">
+        <button class="btn" id="toggle">Pause Fireworks<span class="badge" id="state">ON</span></button>
+        <button class="btn" id="burst">Burst Now</button>
     </div>
 
     <script>
-        // Firecracker intro functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const firecrackerIntro = document.getElementById('firecracker-intro');
-            const mainBody = document.body;
-            
-            // Create firecracker sound
-            function playFirecrackerSound() {
-                // Create audio context for realistic firecracker sound
-                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                
-                // Create multiple explosions for realistic effect
-                for (let i = 0; i < 3; i++) {
-                    setTimeout(() => {
-                        const oscillator = audioContext.createOscillator();
-                        const gainNode = audioContext.createGain();
-                        
-                        oscillator.connect(gainNode);
-                        gainNode.connect(audioContext.destination);
-                        
-                        // Configure explosion sound
-                        oscillator.type = 'sawtooth';
-                        oscillator.frequency.setValueAtTime(100, audioContext.currentTime);
-                        oscillator.frequency.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.5);
-                        
-                        gainNode.gain.setValueAtTime(1, audioContext.currentTime);
-                        gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.5);
-                        
-                        oscillator.start(audioContext.currentTime);
-                        oscillator.stop(audioContext.currentTime + 0.5);
-                    }, i * 150);
+        (() => {
+            const canvas = document.getElementById('fireworks');
+            const ctx = canvas.getContext('2d');
+            const center = document.getElementById('center');
+
+            let w, h, dpi = Math.max(1, Math.floor(window.devicePixelRatio || 1));
+            function resize() {
+                w = canvas.clientWidth; h = canvas.clientHeight;
+                canvas.width = w * dpi; canvas.height = h * dpi;
+                ctx.setTransform(dpi, 0, 0, dpi, 0, 0);
+            }
+            resize(); addEventListener('resize', resize, { passive: true });
+
+            const rand = (a, b) => a + Math.random() * (b - a);
+            const TAU = Math.PI * 2;
+            const COLORS = ["#ffd166", "#ffb703", "#ff3d81", "#8b5cf6", "#22d3ee", "#f472b6", "#faf089", "#c084fc", "#34d399"];
+
+            class Particle {
+                constructor(x, y, col, spd, dir, life, grav, drag, shine = false) {
+                    this.x = x; this.y = y; this.vx = Math.cos(dir) * spd; this.vy = Math.sin(dir) * spd;
+                    this.life = life; this.max = life; this.color = col; this.grav = grav; this.drag = drag; this.shine = shine;
+                }
+                step(dt) {
+                    this.vx *= this.drag;
+                    this.vy = this.vy * this.drag + this.grav * dt;
+                    this.x += this.vx * dt * 60;
+                    this.y += this.vy * dt * 60;
+                    this.life -= dt;
+                    return this.life > 0;
+                }
+                draw() {
+                    const t = Math.max(this.life / this.max, 0);
+                    ctx.globalCompositeOperation = this.shine ? 'lighter' : 'screen';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, Math.max(1.6, 3.6 * t), 0, TAU);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
                 }
             }
-            
-            // Show main page after firecracker
-            setTimeout(() => {
-                // Play the firecracker sound
-                playFirecrackerSound();
-                
-                // Hide firecracker intro and show main page
-                setTimeout(() => {
-                    firecrackerIntro.style.display = 'none';
-                    mainBody.style.display = 'flex';
-                    
-                    // Initialize main page decorations and fireworks
-                    initializeMainPage();
-                    startSkyFireworks();
-                }, 800);
-            }, 500);
-        });
 
-        // Sky fireworks functionality
-        function startSkyFireworks() {
-            const fireworksSky = document.getElementById('fireworksSky');
-            
-            // Adjust firework frequency based on screen size
-            const isMobile = window.innerWidth < 768;
-            const fireworkInterval = isMobile ? 1200 : 800;
-            
-            // Create continuous sky fireworks
-            setInterval(() => {
-                createSkyFirework();
-            }, fireworkInterval);
-            
-            function createSkyFirework() {
-                // Random position in the sky (top 70% of screen)
-                const x = Math.random() * 100;
-                const y = 10 + Math.random() * 60;
-                
-                // Random firework color
-                const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff9900', '#ff66cc'];
-                const color = colors[Math.floor(Math.random() * colors.length)];
-                
-                // Create firework core
-                const core = document.createElement('div');
-                core.className = 'sky-firework core';
-                core.style.left = `${x}%`;
-                core.style.top = `${y}%`;
-                core.style.width = '6px';
-                core.style.height = '6px';
-                core.style.background = `radial-gradient(circle, #ffffff, ${color})`;
-                core.style.boxShadow = `0 0 15px ${color}`;
-                
-                fireworksSky.appendChild(core);
-                
-                // Adjust particle count based on screen size
-                const particleCount = isMobile ? 20 : 30 + Math.floor(Math.random() * 20);
-                
-                for (let i = 0; i < particleCount; i++) {
-                    const particle = document.createElement('div');
-                    particle.className = 'sky-firework particle';
-                    particle.style.left = `${x}%`;
-                    particle.style.top = `${y}%`;
-                    particle.style.width = '3px';
-                    particle.style.height = '3px';
-                    particle.style.background = `radial-gradient(circle, #ffffff, ${color})`;
-                    particle.style.boxShadow = `0 0 8px ${color}`;
-                    
-                    // Random particle direction and distance
-                    const angle = Math.random() * Math.PI * 2;
-                    const distance = isMobile ? 30 + Math.random() * 70 : 50 + Math.random() * 100;
-                    const tx = Math.cos(angle) * distance;
-                    const ty = Math.sin(angle) * distance;
-                    
-                    particle.style.setProperty('--particle-tx', `${tx}px`);
-                    particle.style.setProperty('--particle-ty', `${ty}px`);
-                    
-                    fireworksSky.appendChild(particle);
-                    
-                    // Remove particle after animation
-                    setTimeout(() => {
-                        if (particle.parentNode) {
-                            particle.remove();
+            class Firework {
+                constructor({ intro = false } = {}) {
+                    this.intro = intro;
+                    this.x = rand(w * 0.25, w * 0.75);
+                    this.y = h + 10;
+                    const topBand = intro ? rand(h * 0.18, h * 0.28) : rand(h * 0.18, h * 0.55);
+                    this.targetY = topBand;
+                    this.color = COLORS[(Math.random() * COLORS.length) | 0];
+                    this.speed = rand(7, 9);
+                    this.vy = -this.speed;
+                    this.done = false;
+                    this.trail = [];
+                }
+                step(dt) {
+                    this.y += this.vy * dt * 60;
+                    this.trail.push({ x: this.x, y: this.y });
+                    if (this.trail.length > 16) this.trail.shift();
+                    this.vy += 0.06 * dt * 60;
+                    if (this.y <= this.targetY || this.vy >= 0) {
+                        explode(this.x, this.y, this.color);
+                        this.done = true;
+                        if (this.intro && !revealed) {
+                            revealed = true;
+                            center.classList.add('show');
                         }
-                    }, 3000);
-                }
-                
-                // Remove core after animation
-                setTimeout(() => {
-                    if (core.parentNode) {
-                        core.remove();
                     }
-                }, 3000);
+                    return !this.done;
+                }
+                draw() {
+                    for (let i = 0; i < this.trail.length; i++) {
+                        const t = i / this.trail.length;
+                        ctx.globalAlpha = 0.12 + 0.6 * t;
+                        ctx.fillStyle = this.color;
+                        ctx.fillRect(this.trail[i].x - 2.4, this.trail[i].y - 2.4, 4.8, 4.8);
+                    }
+                    ctx.globalAlpha = 1;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 4, 0, TAU);
+                    ctx.fillStyle = "#fff";
+                    ctx.fill();
+                }
             }
-        }
 
-        // Main page initialization
-        function initializeMainPage() {
-            const decorations = document.getElementById('decorations');
-            const marigoldGarlandTop = document.getElementById('marigoldGarlandTop');
-            const marigoldGarlandVideo = document.getElementById('marigoldGarlandVideo');
+            const shells = [];
+            const particles = [];
             
-            // Adjust decoration counts based on screen size
-            const isMobile = window.innerWidth < 768;
-            const diyaCount = isMobile ? 6 : 12;
-            const lanternCount = isMobile ? 4 : 8;
-            const rangoliCount = isMobile ? 2 : 4;
-            const marigoldTopCount = isMobile ? 15 : 25;
-            const marigoldVideoCount = isMobile ? 20 : 35;
-            
-            // Create marigold garland at top of page
-            createMarigoldGarland(marigoldGarlandTop, marigoldTopCount, 0, 100, true);
-            
-            // Create marigold garland around video
-            createMarigoldGarland(marigoldGarlandVideo, marigoldVideoCount, 0, 360, false);
-            
-            // Create diyas - positioned around the edges
-            for (let i = 0; i < diyaCount; i++) {
-                const diya = document.createElement('div');
-                diya.className = 'diya';
-                diya.innerHTML = '🪔';
-                
-                // Position diyas around the edges of the screen
-                if (i % 4 === 0) {
-                    // Top edge
-                    diya.style.left = `${(i/4) * (100/(diyaCount/4))}%`;
-                    diya.style.top = '5%';
-                } else if (i % 4 === 1) {
-                    // Right edge
-                    diya.style.left = '95%';
-                    diya.style.top = `${((i-1)/4) * (100/(diyaCount/4))}%`;
-                } else if (i % 4 === 2) {
-                    // Bottom edge
-                    diya.style.left = `${((i-2)/4) * (100/(diyaCount/4))}%`;
-                    diya.style.top = '95%';
-                } else {
-                    // Left edge
-                    diya.style.left = '5%';
-                    diya.style.top = `${((i-3)/4) * (100/(diyaCount/4))}%`;
-                }
-                
-                diya.style.animationDelay = `${Math.random() * 3}s`;
-                decorations.appendChild(diya);
-            }
-            
-            // Create lanterns - positioned around the edges
-            for (let i = 0; i < lanternCount; i++) {
-                const lantern = document.createElement('div');
-                lantern.className = 'lantern';
-                lantern.innerHTML = '🏮';
-                
-                // Position lanterns around the edges
-                if (i % 2 === 0) {
-                    lantern.style.left = `${10 + (i/2) * (80/(lanternCount/2))}%`;
-                    lantern.style.top = '8%';
-                } else {
-                    lantern.style.left = `${10 + ((i-1)/2) * (80/(lanternCount/2))}%`;
-                    lantern.style.top = '92%';
-                }
-                
-                lantern.style.animationDelay = `${Math.random() * 5}s`;
-                decorations.appendChild(lantern);
-            }
-            
-            // Create rangoli - positioned in corners
-            for (let i = 0; i < rangoliCount; i++) {
-                const rangoli = document.createElement('div');
-                rangoli.className = 'rangoli';
-                rangoli.innerHTML = '🪷';
-                
-                // Position rangoli in corners
-                const positions = [
-                    { left: '5%', top: '5%' },
-                    { left: '95%', top: '5%' },
-                    { left: '5%', top: '95%' },
-                    { left: '95%', top: '95%' }
-                ];
-                
-                if (i < positions.length) {
-                    rangoli.style.left = positions[i].left;
-                    rangoli.style.top = positions[i].top;
-                }
-                
-                decorations.appendChild(rangoli);
-            }
-            
-            // Create foreground fireworks - centered around the main content
-            const fireworkInterval = isMobile ? 1000 : 600;
-            const fireworkCount = isMobile ? 2 : 4;
-            
-            setInterval(() => {
-                for (let i = 0; i < fireworkCount; i++) {
-                    createFirework();
-                }
-            }, fireworkInterval);
-            
-            function createMarigoldGarland(container, count, startAngle, endAngle, isHorizontal) {
+            function explode(x, y, base) {
+                const count = Math.floor(rand(80, 150));
+                const variant = Math.random();
+                const shape = variant < .2 ? 'ring' : variant < .4 ? 'flower' : 'sphere';
                 for (let i = 0; i < count; i++) {
-                    const marigold = document.createElement('div');
-                    marigold.className = 'marigold';
-                    marigold.innerHTML = '🌼';
-                    
-                    // Alternate between orange and yellow marigolds
-                    if (i % 2 === 0) {
-                        marigold.classList.add('orange');
-                    } else {
-                        marigold.classList.add('yellow');
-                    }
-                    
-                    if (isHorizontal) {
-                        // For horizontal garland (top of page)
-                        const position = (i / (count - 1)) * 100;
-                        marigold.style.left = `${position}%`;
-                        marigold.style.top = `${Math.sin(i * 0.5) * 2 + 10}px`;
-                    } else {
-                        // For video frame garland (circular)
-                        const angle = startAngle + (i / count) * (endAngle - startAngle);
-                        const radius = 50; // 50% of container
-                        const x = 50 + radius * Math.cos(angle * Math.PI / 180);
-                        const y = 50 + radius * Math.sin(angle * Math.PI / 180);
-                        
-                        marigold.style.left = `${x}%`;
-                        marigold.style.top = `${y}%`;
-                    }
-                    
-                    marigold.style.animationDelay = `${Math.random() * 2}s`;
-                    container.appendChild(marigold);
+                    let dir = rand(0, TAU);
+                    let spd = rand(2.8, 5.5);
+                    if (shape === 'ring') { dir = (i / count) * TAU; spd = rand(3.2, 4.6); }
+                    if (shape === 'flower') { dir = (i / count) * TAU * 2; spd = 3.8 + 0.8 * Math.sin(i); }
+                    const life = rand(1.2, 2.2);
+                    const col = (Math.random() < .4) ? COLORS[(Math.random() * COLORS.length) | 0] : base;
+                    particles.push(new Particle(x, y, col, spd, dir, life, 0.08, 0.985, true));
+                }
+                for (let j = 0; j < 24; j++) {
+                    particles.push(new Particle(x, y, "#ffffff", rand(3.6, 6.8), rand(0, TAU), rand(0.15, 0.35), 0.0, 0.92));
+                }
+                for (let k = 0; k < 32; k++) {
+                    particles.push(new Particle(x, y, base, rand(.8, 1.6), rand(0, TAU), rand(1.8, 3.2), 0.02, 0.99, true));
                 }
             }
             
-            function createFirework() {
-                const firework = document.createElement('div');
-                firework.className = 'firework';
-                
-                // Create fireworks in the central area (not too close to edges)
-                const x = 20 + Math.random() * 60;
-                const y = 20 + Math.random() * 60;
-                
-                firework.style.left = `${x}%`;
-                firework.style.top = `${y}%`;
-                
-                // Random color
-                const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
-                const color = colors[Math.floor(Math.random() * colors.length)];
-                firework.style.backgroundColor = color;
-                firework.style.boxShadow = `0 0 8px 1px ${color}`;
-                
-                // Random direction and distance
-                const tx = (Math.random() - 0.5) * 120;
-                const ty = (Math.random() - 0.5) * 120;
-                
-                firework.style.setProperty('--tx', `${tx}px`);
-                firework.style.setProperty('--ty', `${ty}px`);
-                
-                decorations.appendChild(firework);
-                
-                // Remove after animation completes
-                setTimeout(() => {
-                    if (firework.parentNode) {
-                        firework.remove();
-                    }
-                }, 3000);
-            }
+            let revealed = false;
+            shells.push(new Firework({ intro: true }));
+            let spawnTimer = 0;
+            const spawnInterval = 0.55;
+            let running = true;
+            let last = performance.now();
             
-            // Try to enable audio programmatically (may not work due to browser policies)
-            setTimeout(() => {
-                const iframe = document.querySelector('iframe');
-                if (iframe) {
-                    iframe.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
+            function frame(now) {
+                const dt = Math.min(0.033, (now - last) / 1000);
+                last = now;
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.fillStyle = 'rgba(3,5,10,0.35)';
+                ctx.fillRect(0, 0, w, h);
+                if (running) {
+                    if (revealed) {
+                        spawnTimer -= dt;
+                        if (spawnTimer <= 0) {
+                            shells.push(new Firework());
+                            if (Math.random() < 0.45) shells.push(new Firework());
+                            spawnTimer = spawnInterval + rand(-.2, .2);
+                        }
+                    }
                 }
-            }, 2000);
-        }
+                for (let i = shells.length - 1; i >= 0; i--) {
+                    if (!shells[i].step(dt)) shells.splice(i, 1);
+                    else shells[i].draw();
+                }
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    if (!particles[i].step(dt)) particles.splice(i, 1);
+                    else particles[i].draw();
+                }
+                requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
 
-        // Handle window resize
-        window.addEventListener('resize', function() {
-            // You could add more responsive behavior here if needed
-        });
+            const toggle = document.getElementById('toggle');
+            toggle.addEventListener('click', () => {
+                running = !running;
+                toggle.innerHTML = running ? 'Pause Fireworks<span class="badge">ON</span>' : 'Resume Fireworks<span class="badge">OFF</span>';
+            });
+
+            document.getElementById('burst').addEventListener('click', () => {
+                explode(rand(w * 0.2, w * 0.8), rand(h * 0.15, h * 0.35), COLORS[(Math.random() * COLORS.length) | 0]);
+                if (!revealed) { revealed = true; center.classList.add('show'); }
+            });
+
+            addEventListener('pointerdown', e => {
+                if (e.target.closest('.controls')) return;
+                
+                const rect = canvas.getBoundingClientRect();
+                explode((e.clientX - rect.left), (e.clientY - rect.top), COLORS[(Math.random() * COLORS.length) | 0]);
+                if (!revealed) { revealed = true; center.classList.add('show'); }
+            });
+        })();
     </script>
 </body>
 </html>
